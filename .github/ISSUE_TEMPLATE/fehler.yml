@@ -1,0 +1,18 @@
+name: Fehler melden
+description: Ein beobachtetes Problem reproduzierbar beschreiben.
+title: "[Fehler] "
+labels: ["bug", "status: geplant"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte und Ergebnis
+      description: Erwartetes und beobachtetes Verhalten mit synthetischen Beispielen beschreiben. Persönliche Chats, Zugangsdaten und ungeprüfte Logs weglassen.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, Plattform und Anbieter
+    validations:
+      required: true

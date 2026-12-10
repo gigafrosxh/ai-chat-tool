@@ -1,0 +1,17 @@
+name: Funktion vorschlagen
+description: Einen Anwendungsfall mit Abnahmekriterien erfassen.
+title: "[Funktion] "
+labels: ["enhancement", "status: geplant"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Anwendungsfall und gewünschtes Ergebnis
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Woran erkennen wir die erfolgreiche Umsetzung?
+    validations:
+      required: true

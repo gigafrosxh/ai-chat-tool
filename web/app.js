@@ -7,9 +7,14 @@ import {
   lockVault,
 } from "./vault.js";
 import { parseTranscript } from "./transcript.js";
+import {
+  getAgentDesktop,
+  pairCompanion,
+  disconnectCompanion,
+} from "./companion.js";
 
 const names = { codex: "Codex", claude: "Claude", gemini: "Gemini" };
-const providers = { codex: "OpenAI", claude: "Anthropic", gemini: "Google" };
+
 const colors = { codex: "#ff9967", claude: "#b199ff", gemini: "#72d4ae" };
 const glyphs = {
   logo: '<path d="m3 17 7-13h4L7 17zm7 0 7-13h4l-7 13z" fill="currentColor" stroke="none"/>',
@@ -78,7 +83,7 @@ const day = (s) =>
     day: "numeric",
     month: "short",
   });
-const desktop = window.agentDesktop;
+
 const demo = demoWorkspace();
 const empty = () => ({
   projects: [],
@@ -144,6 +149,7 @@ function safeStatus() {
 function lock() {
   epoch++;
   lockVault();
+  disconnectCompanion();
   bindings.clear();
   real = false;
   data = demo;
@@ -1039,6 +1045,7 @@ async function submit(form) {
         c = data.chats.find((x) => x.id === chatId),
         prompt = v("prompt");
       if (!prompt) throw Error("Nachricht ist leer.");
+      let saved = false;
       running = true;
       try {
         if (!bindings.has(c.projectId)) {
@@ -1072,11 +1079,16 @@ async function submit(form) {
             ...(result.usage || {}),
           });
         });
+        saved = true;
         notify("Antwort gespeichert.");
       } finally {
         if (e === epoch) {
           running = false;
           render();
+          if (!saved && chatId === c.id) {
+            const field = document.querySelector("#send textarea");
+            if (field) field.value = prompt;
+          }
         }
       }
       break;

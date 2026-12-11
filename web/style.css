@@ -1111,3 +1111,12 @@ dialog .sub {
 .panel-head > .icon {
   color: #a6a7af;
 }
+.workspace-button strong {
+  white-space: nowrap;
+}
+.workspace-button {
+  gap: 7px;
+}
+.workspace-button > .icon:last-child {
+  width: 13px;
+}

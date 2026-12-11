@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.1
+
+- Korrigiert den Dateipfad im Windows-Test.
+- Trennt den Browser-Companion beim Sperren und behält den Nachrichtenentwurf bei einem Sendefehler.
+
 ## 0.1.0
 
 Erste Version des statischen Projektarbeitsbereichs und des lokalen Desktop-Clients.

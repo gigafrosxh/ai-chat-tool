@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { assetResponse } from "../desktop/assets.mjs";
-const root = new URL("../web/", import.meta.url).pathname;
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("../web/", import.meta.url));
 test("serves the local UI with a declared MIME type", async () => {
   const response = await assetResponse(
     root,

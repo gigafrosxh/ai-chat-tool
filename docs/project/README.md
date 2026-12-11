@@ -11,9 +11,9 @@ Agentfolio bündelt die Arbeit mit Codex, Claude und Gemini für Personen, die m
 
 ## Meilensteine
 
-| Ziel | Abnahme |
-| --- | --- |
-| [v0.1.0](https://github.com/gigafrosxh/ai-chat-tool/milestone/1) | Weboberfläche, Agentenzugriff und reproduzierbare Pakete anhand der Issues 1 bis 3 prüfen. |
+| Ziel                                                             | Abnahme                                                                                                    |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [v0.1.0](https://github.com/gigafrosxh/ai-chat-tool/milestone/1) | Weboberfläche, Agentenzugriff und reproduzierbare Pakete anhand der Issues 1 bis 3 prüfen.                 |
 | [v0.2.0](https://github.com/gigafrosxh/ai-chat-tool/milestone/2) | Echte Konten mit Freigabe prüfen, Betriebssystemtests und Signierung anhand der Issues 4 und 5 bearbeiten. |
 
 Zeitpunkte richten sich nach bestandenen Prüfungen. Fehler erhalten Patchversionen, rückwärtskompatible Funktionen Minorversionen, inkompatible Änderungen werden vorab im Changelog erklärt. Vor 1.0 kann eine neue Minorversion das Datenformat ändern. Jede Änderung am Speicherformat braucht einen Migrationstest mit einer früheren Datei.

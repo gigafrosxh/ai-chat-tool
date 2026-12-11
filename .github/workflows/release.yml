@@ -1,0 +1,87 @@
+name: Versionsfreigabe
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - name: SemVer und Tag prüfen
+        run: node --input-type=module -e 'import p from "./package.json" with {type:"json"}; if(!/^\d+\.\d+\.\d+$/.test(p.version) || process.env.GITHUB_REF !== "refs/tags/v"+p.version) process.exit(1)'
+      - run: cd dist && zip -rq ../Agentfolio-web.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          { name: website, path: Agentfolio-web.zip, if-no-files-found: error }
+  native:
+    needs: validate
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+            extension: exe
+          - os: macos-latest
+            target: mac
+            extension: dmg
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:${{ matrix.target }} -- --publish never
+      - name: Windows-EXE starten und Renderer prüfen
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = @(Get-ChildItem artifacts/Agentfolio-*.exe)
+          if ($exe.Count -ne 1) { throw "Unerwartete Anzahl von EXE-Dateien" }
+          $process = Start-Process $exe[0].FullName -ArgumentList '--agentfolio-smoke' -PassThru
+          if (-not $process.WaitForExit(120000) -or $process.ExitCode -ne 0) { throw "Desktop-Prüfung fehlgeschlagen" }
+      - name: macOS-DMG einhängen und Anwendung prüfen
+        if: runner.os == 'macOS'
+        run: |
+          mountpoint="$(mktemp -d)"
+          hdiutil attach artifacts/*.dmg -readonly -nobrowse -mountpoint "$mountpoint"
+          trap 'hdiutil detach "$mountpoint"' EXIT
+          "$mountpoint/Agentfolio.app/Contents/MacOS/Agentfolio" --agentfolio-smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.target }}
+          path: artifacts/Agentfolio-*.${{ matrix.extension }}
+          if-no-files-found: error
+  publish:
+    needs: native
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: release, merge-multiple: true }
+      - name: Vollständigen Release veröffentlichen
+        working-directory: release
+        run: |
+          sha256sum -- *.dmg *.exe *.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes --title "Agentfolio $GITHUB_REF_NAME" *.dmg *.exe *.zip SHA256SUMS
+          gh release download "$GITHUB_REF_NAME" --dir ../verify
+          (cd ../verify && sha256sum -c SHA256SUMS)
+          gh release edit "$GITHUB_REF_NAME" --draft=false
+          gh release view "$GITHUB_REF_NAME" --json isDraft --jq '.isDraft' | grep -Fx false

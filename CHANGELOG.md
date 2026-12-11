@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.3
+
+- Wartet nach dem Laden des Electron-Hauptmoduls auf die App-Initialisierung.
+
 ## 0.1.2
 
 - Übernimmt gemeldete Tokenzahlen beim Import von CLI-Transkripten in die Nutzungsstatistik.

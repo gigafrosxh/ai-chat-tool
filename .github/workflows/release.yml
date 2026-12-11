@@ -55,6 +55,7 @@ jobs:
           $process = Start-Process $exe[0].FullName -ArgumentList '--agentfolio-smoke' -PassThru
           if (-not $process.WaitForExit(120000) -or $process.ExitCode -ne 0) { throw "Desktop-Prüfung fehlgeschlagen" }
       - name: macOS-DMG einhängen und Anwendung prüfen
+        timeout-minutes: 3
         if: runner.os == 'macOS'
         run: |
           mountpoint="$(mktemp -d)"

@@ -1,3 +1,5 @@
+import { parseHistoryUsage } from "./history-usage.js";
+
 // Parse only chat messages. Tool calls, command output and hidden reasoning are excluded.
 const maxSize = 16 * 1024 * 1024;
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -123,6 +125,12 @@ export function parseTranscript(source) {
     agent,
     sessionId: uuid.test(sessionId) ? sessionId : null,
     messages,
+    events: parseHistoryUsage(
+      agent === "gemini" && !Array.isArray(object?.messages)
+        ? JSON.stringify({ messages: [...geminiRows.values()] })
+        : source,
+      agent,
+    ),
     model: typeof model === "string" ? model : null,
   };
 }

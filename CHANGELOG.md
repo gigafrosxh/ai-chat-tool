@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.2
+
+- Übernimmt gemeldete Tokenzahlen beim Import von CLI-Transkripten in die Nutzungsstatistik.
+
 ## 0.1.1
 
 - Korrigiert den Dateipfad im Windows-Test.

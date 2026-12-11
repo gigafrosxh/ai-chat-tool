@@ -40,3 +40,20 @@ test("CLI import ignores tools and preserves chat text as data", () => {
     ],
   );
 });
+
+test("import includes reported token counters alongside Claude messages", () => {
+  const row = {
+    type: "assistant",
+    timestamp: "2026-03-12T12:00:00Z",
+    message: {
+      content: "Antwort",
+      model: "test-model",
+      usage: { input_tokens: 80, output_tokens: 20 },
+    },
+  };
+  const chat = parseTranscript(JSON.stringify(row));
+  assert.equal(chat.events.length, 1);
+  assert.equal(chat.events[0].input, 80);
+  assert.equal(chat.events[0].output, 20);
+  assert.equal(chat.events[0].model, "test-model");
+});

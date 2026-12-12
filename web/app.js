@@ -704,7 +704,7 @@ function chatDetail() {
       p.name + " · " + names[c.agent],
       action("newChat", "Neuer Chat", "plus"),
     ) +
-    '<section class="card panel"><div class="inline">' +
+    '<section class="card panel conversation"><div class="inline conversation-header">' +
     agentIcon(c.agent) +
     "<h2>" +
     esc(names[c.agent]) +
@@ -731,13 +731,18 @@ function chatDetail() {
       : !getAgentDesktop()
         ? '<p class="notice-text">Verbinde den lokalen Companion in den Einstellungen oder öffne die Desktop-App, um Nachrichten zu senden.</p>'
         : "") +
+    (running
+      ? '<div class="reply-pending" role="status"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        esc(names[c.agent]) +
+        " antwortet …</div>"
+      : "") +
     '<form class="form" id="send"><label>Anweisung oder Entscheidung<textarea name="prompt" required maxlength="64000" placeholder="Nachricht an ' +
     esc(names[c.agent]) +
     ' …"></textarea></label><div class="actions"><button class="btn primary" ' +
     (running ? "disabled" : "") +
     ">" +
     icon("right") +
-    (running ? "Agent antwortet …" : "Nachricht senden") +
+    "Nachricht senden" +
     '</button></div><p class="error" role="alert"></p></form></section>'
   );
 }

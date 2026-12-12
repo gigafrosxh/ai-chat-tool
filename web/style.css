@@ -1,16 +1,16 @@
 :root {
   color-scheme: dark;
-  --bg: #101113;
-  --side: #151618;
-  --panel: #191a1d;
-  --line: #303135;
-  --muted: #a3a4ad;
-  --ink: #f4f3f5;
+  --bg: #10101a;
+  --side: #14131f;
+  --panel: #1c1b29;
+  --line: #353348;
+  --muted: #aeabc3;
+  --ink: #f7f5ff;
   --orange: #ff9561;
   --purple: #ac93ff;
   --green: #73d7ab;
   --blue: #85adff;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, system-ui, sans-serif;
   background: var(--bg);
   color: var(--ink);
   font-synthesis: none;
@@ -286,7 +286,6 @@ main {
   max-width: 1700px;
   margin: auto;
   padding: 34px clamp(20px, 3vw, 48px) 48px;
-  animation: arrive 0.22s ease-out;
 }
 .heading,
 .panel-head,
@@ -553,7 +552,7 @@ h1 {
   padding: 11px 0;
   align-items: center;
   text-align: left;
-  border-top: 1px solid #303135;
+  border-top: 1px solid #353348;
 }
 .agent-entry:first-of-type {
   border-top: 0;
@@ -879,16 +878,6 @@ dialog .sub {
 .menu-shade {
   display: none;
 }
-@keyframes arrive {
-  from {
-    opacity: 0.25;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 @media (min-width: 1450px) {
   .shell {
     grid-template-columns: 245px minmax(0, 1fr);
@@ -1119,4 +1108,264 @@ dialog .sub {
 }
 .workspace-button > .icon:last-child {
   width: 13px;
+}
+
+/* Surfaces and motion shared by the web and desktop workspaces. */
+:root {
+  --motion: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --surface-shadow: 0 14px 36px #08071135;
+}
+body {
+  background:
+    radial-gradient(ellipse at 68% 0%, #2a2148 0%, transparent 52%),
+    radial-gradient(ellipse at 100% 32%, #231936 0%, transparent 49%), var(--bg);
+}
+aside {
+  background: linear-gradient(160deg, #1d1a2e, var(--side) 38%);
+  border-color: #3c3651;
+}
+.topbar {
+  background: #100e1ac7;
+  border-color: #463b5c80;
+  backdrop-filter: blur(16px);
+}
+.brand-mark {
+  background: linear-gradient(145deg, #ffd2ad, var(--orange) 65%, #ed777f);
+  box-shadow:
+    0 5px 18px #ff956143,
+    inset 0 1px #fff9;
+}
+.nav {
+  position: relative;
+  border-radius: 10px;
+}
+.nav.active {
+  background: linear-gradient(90deg, #ff956128, #ad89ff18);
+  box-shadow: inset 0 0 0 1px #ffa67726;
+}
+.nav.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24%;
+  bottom: 24%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--orange);
+}
+.heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #a68eff26;
+}
+.heading h1 {
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.card,
+dialog {
+  background: linear-gradient(145deg, #ffffff06, transparent 70%), var(--panel);
+  border-radius: 17px;
+  box-shadow:
+    var(--surface-shadow),
+    inset 0 1px #ffffff08;
+}
+.stat {
+  --accent: var(--orange);
+  background:
+    radial-gradient(
+      ellipse at 99% 7%,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 68%
+    ),
+    var(--panel);
+}
+.stat:nth-child(2) {
+  --accent: var(--green);
+}
+.stat:nth-child(3) {
+  --accent: var(--purple);
+}
+.stat:nth-child(4) {
+  --accent: var(--blue);
+}
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+.btn,
+.select-box {
+  border-radius: 9px;
+}
+.btn.primary {
+  background: linear-gradient(135deg, #ffc19c, var(--orange));
+  box-shadow: 0 4px 14px #ff95612c;
+}
+.btn.primary:hover {
+  background: linear-gradient(135deg, #ffd1b6, #ffa475);
+}
+.heat-grid i[data-level="1"] {
+  background: #423357;
+}
+.heat-grid i[data-level="2"] {
+  background: #714f97;
+}
+.heat-grid i[data-level="3"] {
+  background: #a371d1;
+}
+.heat-grid i[data-level="4"] {
+  background: #d6adfa;
+}
+.heat-key .l1 {
+  background: #423357;
+}
+.heat-key .l2 {
+  background: #714f97;
+}
+.heat-key .l3 {
+  background: #a371d1;
+}
+.heat-key .l4 {
+  background: #d6adfa;
+}
+.conversation-header {
+  width: 100%;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.conversation .message {
+  max-width: 76ch;
+  background: #171622;
+  border-radius: 4px 14px 14px;
+}
+.conversation .message.user {
+  margin-left: auto;
+  background: #39283b;
+  border-color: #64445f;
+  border-radius: 14px 4px 14px 14px;
+}
+.conversation #send {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.conversation textarea {
+  background: #151421;
+  border-radius: 12px;
+}
+.reply-pending,
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.reply-pending {
+  gap: 10px;
+  padding: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.typing-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+dialog::backdrop {
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heading,
+  .stats .card,
+  .grid > .card,
+  .settings-grid > .card {
+    animation: surface-enter 360ms var(--motion) both;
+  }
+  .stats .card:nth-child(2),
+  .grid > .card:nth-child(2),
+  .settings-grid > .card:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .stats .card:nth-child(3),
+  .grid > .card:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .stats .card:nth-child(4),
+  .grid > .card:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .chart path,
+  .donut,
+  .conversation .message:last-of-type {
+    animation: chart-enter 470ms var(--motion) both;
+  }
+  dialog[open] {
+    animation: surface-enter 230ms var(--motion) both;
+  }
+  .reply-pending .typing-dots i {
+    animation: typing 1.05s ease-in-out infinite;
+  }
+  .typing-dots i:nth-child(2) {
+    animation-delay: 130ms;
+  }
+  .typing-dots i:nth-child(3) {
+    animation-delay: 260ms;
+  }
+  .btn,
+  .row,
+  .nav,
+  .item-card,
+  .heat-grid i {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 180ms var(--motion),
+      box-shadow 180ms ease;
+  }
+  @media (hover: hover) {
+    .btn:hover:not(:disabled),
+    .item-card:hover {
+      transform: translateY(-2px);
+    }
+    .row:hover .icon:last-child {
+      transform: translateX(3px);
+    }
+    .row .icon:last-child {
+      transition: transform 170ms var(--motion);
+    }
+    .heat-grid i:not([data-blank]):hover {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 1px #e6ccff;
+    }
+  }
+}
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes chart-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
